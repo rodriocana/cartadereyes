@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372f">
+  <meta name="description" content="Nuestra carta privada de Reyes Magos.">
+  <title>Nuestra Carta de Reyes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="page-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nuestra Carta de Reyes">
+      <span class="brand-mark">✦</span>
+      <span>Nuestra Carta</span>
+    </a>
+    <div id="header-user" class="header-user hidden">
+      <span id="user-email"></span>
+      <button id="logout-btn" class="text-button" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span>✧</span> UN LUGAR PARA ILUSIONARSE <span>✧</span></div>
+      <h1>Queridos Reyes<br><em>Magos...</em></h1>
+      <p>Guardemos aquí esas pequeñas cosas que nos hacen ilusión.</p>
+    </section>
+
+    <section id="auth-view" class="panel auth-panel">
+      <div class="panel-heading">
+        <span class="eyebrow">VUESTRA CARTA PRIVADA</span>
+        <h2>Entrar en nuestra carta</h2>
+        <p>Accede con tu cuenta o crea una nueva.</p>
+      </div>
+      <form id="auth-form" class="form-stack">
+        <label>Correo electrónico<input id="auth-email" type="email" autocomplete="email" required placeholder="tu correo"></label>
+        <label>Contraseña<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="Mínimo 6 caracteres"></label>
+        <div class="button-row">
+          <button class="button button-primary" type="submit" id="login-btn">Iniciar sesión</button>
+          <button class="button button-secondary" type="button" id="signup-btn">Crear cuenta</button>
+        </div>
+      </form>
+      <p class="form-note">Cada uno debe crear su propia cuenta. Después, uno crea la carta y comparte el código de invitación con el otro.</p>
+    </section>
+
+    <section id="setup-view" class="panel hidden">
+      <div class="panel-heading">
+        <span class="eyebrow">CASI LISTO</span>
+        <h2>Conectad vuestras cartas</h2>
+        <p>Cread un espacio compartido o uníos usando el código que os hayan enviado.</p>
+      </div>
+      <div class="setup-grid">
+        <div class="setup-card">
+          <h3>Crear nuestra carta</h3>
+          <p>Si eres la primera persona, crea el espacio compartido.</p>
+          <button id="create-couple-btn" class="button button-primary" type="button">Crear carta compartida</button>
+          <div id="created-code" class="invite-result hidden"></div>
+        </div>
+        <div class="setup-card">
+          <h3>Ya tengo un código</h3>
+          <p>Introduce el código que te ha compartido tu pareja.</p>
+          <form id="join-form" class="form-stack">
+            <label>Código de invitación<input id="invite-code" required autocomplete="off" placeholder="Ej. a1b2c3d4e5"></label>
+            <button class="button button-secondary" type="submit">Unirme a la carta</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="dashboard-head">
+        <div>
+          <span class="eyebrow">VUESTRA LISTA DE DESEOS</span>
+          <h2>La ilusión está en los detalles.</h2>
+        </div>
+        <button id="show-code-btn" class="button button-secondary button-small" type="button">Código de invitación</button>
+      </div>
+      <div id="invite-banner" class="invite-banner hidden"></div>
+
+      <section class="panel add-panel">
+        <div class="panel-heading compact">
+          <span class="eyebrow">AÑADIR UN DESEO</span>
+          <h2>¿Qué te hace ilusión?</h2>
+        </div>
+        <form id="wish-form" class="wish-form">
+          <label class="field-title">Nombre del regalo<input id="wish-title" maxlength="120" required placeholder="Ej. Auriculares inalámbricos"></label>
+          <label class="field-link">Enlace del producto<input id="wish-url" type="url" required placeholder="https://..."></label>
+          <label>Precio aproximado (€)<input id="wish-price" type="number" min="0" max="100000" step="0.01" placeholder="Ej. 79,99"></label>
+          <label>Categoría<select id="wish-category">
+            <option value="Tecnología">Tecnología</option><option value="Ropa y complementos">Ropa y complementos</option>
+            <option value="Hogar">Hogar</option><option value="Belleza y cuidado">Belleza y cuidado</option>
+            <option value="Experiencias">Experiencias</option><option value="Libros y cultura">Libros y cultura</option>
+            <option value="Otros">Otros</option>
+          </select></label>
+          <button class="button button-primary add-button" type="submit">＋ Añadir a mi carta</button>
+        </form>
+      </section>
+
+      <div class="list-toolbar">
+        <div class="tabs" role="tablist" aria-label="Cartas">
+          <button class="tab active" data-filter="all" type="button">Las dos cartas</button>
+          <button class="tab" data-filter="mine" type="button">Mi carta</button>
+          <button class="tab" data-filter="partner" type="button">La de mi pareja</button>
+        </div>
+        <label class="search-wrap"><span>⌕</span><input id="search-input" type="search" placeholder="Buscar deseos..."></label>
+      </div>
+      <div id="wish-list" class="wish-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-star">✧</div><h3>La carta está esperando deseos</h3><p>Añadid aquí las cosas que os gustaría recibir.</p>
+      </div>
+      <p class="privacy-note">✦ Las marcas de compra son privadas: solo las ve quien las añade, nunca la persona que recibe el regalo.</p>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </main>
+  <footer>Hecho con ilusión <span>♥</span></footer>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
